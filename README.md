@@ -26,7 +26,7 @@ Orginalet:
 
 *   **.smd:** Ett zip-arkiv som innehåller en XML-fil med kartdata och bilder.
 *   **.smr:** En binär fil som innehåller information om rutter.
-*   **.txt** Som orginal programmet går rutter att spara som .txt-filer med koordinater för varje punkt.
+*   **.txt:** Som orginal programmet går rutter att spara som .txt-filer med koordinater för varje punkt.
 
 
 ## Systemkrav & Utveckling
