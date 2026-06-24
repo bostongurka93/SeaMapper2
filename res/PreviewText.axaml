@@ -1,0 +1,15 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lang="using:SeaMapper2.Lang"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="SeaMapper2.res.PreviewText" SizeToContent="WidthAndHeight" CanResize="False">
+  <DockPanel>
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+      <Button Content="{x:Static lang:Resources.Close}" x:Name="CloseButton"/>
+      <Button Content="{x:Static lang:Resources.Save}" x:Name="SaveButton"/>
+    </StackPanel>
+    <TextBox x:Name="textBox" AcceptsReturn="True"/>
+  </DockPanel>
+</Window>

@@ -1,0 +1,84 @@
+<UserControl x:Class="SeaMapper2.MDI.MDIContainer"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SeaMapper2.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="using:SeaMapper2.MDI"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:lang="using:SeaMapper2.Lang"
+             mc:Ignorable="d" d:DesignHeight="450" d:DesignWidth="800">
+
+    <Grid x:Name="Container" Background="{DynamicResource LightBrush}" HorizontalAlignment="Stretch">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" x:Name="scrollViewer" Padding="0" SizeChanged="ScrollViewer_SizeChanged" ScrollChanged="ScrollViewer_ScrollChanged">
+
+            <ItemsControl ItemsSource="{Binding Windows}" x:DataType="vm:MainWindowViewModel" Name="MDIWindow">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Canvas Width="{Binding CanvasMinWidth}" Height="{Binding CanvasMinHeight}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.Styles>
+                    <Style Selector="#MDIWindow > ContentPresenter" x:DataType="local:MDIWindow">
+                        <Setter Property="Width" Value="{Binding Width}"/>
+                        <Setter Property="Height" Value="{Binding Height}"/>
+                        <Setter Property="ZIndex" Value="{Binding ZIndex}"/>
+                        <Setter Property="Canvas.Left" Value="{Binding X}"/>
+                        <Setter Property="Canvas.Top" Value="{Binding Y}"/>
+                        <Setter Property="ClipToBounds" Value="False" />
+
+                        <Setter Property="Classes.minimized" Value="{Binding IsMinimized}"/>
+                    </Style>
+
+                    <Style Selector="#MDIWindow > ContentPresenter.minimized" x:DataType="local:MDIWindow">
+                        <Setter Property="Width" Value="234"/>
+                        <Setter Property="Height" Value="37"/>
+                        <Setter Property="Canvas.Left" Value="{Binding MiniX}"/>
+                        <Setter Property="Canvas.Top" Value="{Binding MiniY}"/>
+                    </Style>
+                </ItemsControl.Styles>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <local:MDIWindowDefault/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <ItemsControl ItemsSource="{Binding Windows}" x:DataType="vm:MainWindowViewModel" Name="MDIMaximized">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Canvas ZIndex="-2" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.Styles>
+                <Style Selector="#MDIMaximized > ContentPresenter" x:DataType="local:MDIWindow">
+                    <Setter Property="IsVisible" Value="False"/>
+
+                    <Setter Property="Classes.maximized" Value="{Binding IsMaximized}"/>
+                    <Setter Property="Classes.minimized" Value="{Binding IsMinimized}"/>
+                </Style>
+
+                <Style Selector="#MDIMaximized > ContentPresenter.maximized">
+                    <Setter Property="IsVisible" Value="True"/>
+                    <Setter Property="Width" Value="{Binding #Container.Bounds.Width}"/>
+                    <Setter Property="Height" Value="{Binding #Container.Bounds.Height}"/>
+                    <Setter Property="Canvas.Left" Value="0"/>
+                    <Setter Property="Canvas.Top" Value="0"/>
+                </Style>
+
+                <Style Selector="#MDIMaximized > ContentPresenter.minimized">
+                    <Setter Property="IsVisible" Value="False"/>
+                </Style>
+            </ItemsControl.Styles>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <local:MDIWindowDefault/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</UserControl>

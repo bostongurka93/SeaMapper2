@@ -1,0 +1,6 @@
+.vscode
+bin
+Ignore
+obj
+Releases
+.DS_Store

@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lang="using:SeaMapper2.Lang"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="SeaMapper2.Document.LoadChartWindow" SizeToContent="WidthAndHeight" CanResize="False">
+
+    <StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="10, 10, 0, 4">
+            <TextBlock Margin="0, 0, 10, 0" Text="{x:Static lang:Resources.Name}"></TextBlock>
+            <TextBlock x:Name="NameText">Name</TextBlock>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="10, 0, 0, 0">
+            <TextBlock Margin="0, 0, 10, 0" Text="{x:Static lang:Resources.Path}"></TextBlock>
+            <TextBlock x:Name="PathText" Margin="0, 0, 10, 0 ">Path</TextBlock>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="10, 10, 0, 4">
+            <TextBlock Margin="0, 0, 10, 0" Text="{x:Static lang:Resources.Width}"></TextBlock>
+            <TextBlock x:Name="WidthText">0</TextBlock>
+            <TextBlock Margin="0, 0, 10, 0">M</TextBlock>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="10, 0, 0, 0">
+            <TextBlock Margin="0, 0, 10, 0" Text="{x:Static lang:Resources.Height}"></TextBlock>
+            <TextBlock x:Name="HeightText">0</TextBlock>
+            <TextBlock Margin="0, 0, 10, 0">M</TextBlock>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="10, 10, 10, 0">
+            <Button x:Name="Before" Margin="0, 0, 10, 0" Content="{x:Static lang:Resources.Before}"></Button>
+            <Button x:Name="After" Margin="0, 0, 10, 0" Content="{x:Static lang:Resources.Next}"></Button>
+            <Button x:Name="CloseButton">OK</Button>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="10, 10, 0, 10">
+            <TextBlock Margin="0, 0, 10, 0">ID:</TextBlock>
+            <TextBlock x:Name="ID">0</TextBlock>
+        </StackPanel>
+    </StackPanel>
+</Window>

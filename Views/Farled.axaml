@@ -1,0 +1,10 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="310" Height="275" CanResize="False"
+        x:Class="SeaMapper2.Farled"
+        xmlns:lang="using:SeaMapper2.Lang"
+        Title="{x:Static lang:Resources.Farled}">
+        <Canvas>
+          <Image Source="/res/bild.jpg" Width="700" Canvas.Top="-290" Canvas.Left="0"></Image>  
+        </Canvas>
+</Window>

@@ -1,0 +1,45 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lang="using:SeaMapper2.Lang"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="SeaMapper2.Document.CreateChartProject"
+        SizeToContent="WidthAndHeight" CanResize="False">
+        <!-- TODO fixa färger -->
+         <!-- Gör detta sen, mörk och ljust fungrar fint, tänker inte lägga te themes ändå -->
+  <StackPanel Margin="4" Orientation="Vertical">
+    <StackPanel Orientation="Horizontal">
+      <TextBlock Text="{x:Static lang:Resources.Name}" Margin="0, 0, 4, 0"></TextBlock>
+      <TextBox x:Name="NameText"></TextBox>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0, 3, 0, 0">
+      <TextBlock Margin="0, 0, 4, 0">Chart Source:</TextBlock>
+      <TextBlock x:Name="ChartSourceText" Text="{x:Static lang:Resources.SeaMapperDefault}"></TextBlock>
+    </StackPanel>
+    <Button x:Name="ChangeChartSourceText" HorizontalAlignment="Right" Content="{x:Static lang:Resources.Change}"></Button>
+  <TextBlock Margin="0, 0, 4, 0" Text="{x:Static lang:Resources.Coordinates}"></TextBlock>
+    <StackPanel Orientation="Horizontal" Margin="20, 0, 0, 0">
+      <TextBlock Margin="0, 0, 4, 0" Text="{x:Static lang:Resources.UpperLeft}"></TextBlock>
+      <TextBlock x:Name="ULCoordText"></TextBlock>
+    </StackPanel>
+
+    <StackPanel Orientation="Horizontal" Margin="20, 0, 0, 0">
+      <TextBlock Margin="0, 0, 4, 0" Text="{x:Static lang:Resources.LowerRight}"></TextBlock>
+      <TextBlock x:Name="LRCoordText"></TextBlock>
+    </StackPanel>
+    <Button HorizontalAlignment="Right" x:Name="ChangeCoordsButton" Content="{x:Static lang:Resources.ChangeCoordinates}"></Button>
+    <StackPanel Margin="0, 0, 4, 0" Orientation="Horizontal" HorizontalAlignment="Stretch">
+      <Button x:Name="PreviousButton" HorizontalAlignment="Left" Content="{x:Static lang:Resources.Previous}"></Button>
+      <Button x:Name="NextButton" HorizontalAlignment="Right" Content="{x:Static lang:Resources.Next}"></Button>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
+      <Button x:Name="SaveButton" HorizontalAlignment="Left" Content="{x:Static lang:Resources.Save}"></Button>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button x:Name="NewButton" Content="{x:Static lang:Resources.New}"></Button>
+        <Button x:Name="AddButton" Content="{x:Static lang:Resources.Add}"></Button>
+        <Button x:Name="CloseButton" Content="{x:Static lang:Resources.Close}"></Button>
+      </StackPanel>
+    </StackPanel>
+  </StackPanel>
+</Window>

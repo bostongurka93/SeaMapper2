@@ -1,0 +1,161 @@
+<UserControl x:Class="SeaMapper2.Document.ChartDoc"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SeaMapper2.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="using:SeaMapper2.Document"
+             xmlns:md="using:SeaMapper2.Model"
+             xmlns:mdi="using:SeaMapper2.MDI"
+             xmlns:lang="using:SeaMapper2.Lang"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800"
+             x:DataType="local:ChartDocument">
+    <Grid Loaded="Grid_Loaded1" HorizontalAlignment="Stretch">
+        <DockPanel Background="{DynamicResource BackgroundBrush}" Grid.Row="0" Grid.Column="0">
+            <!-- Visar bara baren om vi är i mdi läge för att behålla authencitet -->
+             <!-- Vill inte att den ska ta upp onödig åplats i tabbed view för att det ska vara ett mer modern gränssnitt då -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Height="50" Background="{DynamicResource BackgroundOverlay}" DockPanel.Dock="Top" IsVisible="{Binding $parent[mdi:MDITabbed].((vm:MainWindowViewModel)DataContext).IsMDI}">
+                <Canvas Width="120" VerticalAlignment="Stretch">
+                    <TextBlock Text="N" Canvas.Left="4" Canvas.Top="-2" FontSize="19" FontWeight="DemiBold" Padding="0"/>
+                    <Line Stroke="{DynamicResource ForegroundBrush}" Width="120" Canvas.Top="43" StrokeThickness="1" StartPoint="0,0" EndPoint="120,0" RenderTransformOrigin="0, 0"/>
+                    <Line Stroke="{DynamicResource ForegroundBrush}" StrokeThickness="2" Canvas.Top="18" Canvas.Left="11" StartPoint="4,0" EndPoint="32,0" RenderTransformOrigin="0, 0">
+                        <Line.RenderTransform>
+                            <RotateTransform Angle="90"/>
+                        </Line.RenderTransform>
+                    </Line>
+                    <Line Stroke="Red" Width="12" Height="2" StrokeThickness="2" Canvas.Top="30" Canvas.Left="3" StartPoint="0,0" EndPoint="12,0" RenderTransformOrigin="0, 0">
+                        <Line.RenderTransform>
+                            <RotateTransform Angle="-45"/>
+                        </Line.RenderTransform>
+                    </Line>
+                    <Line Stroke="Red" Width="12" Height="2" StrokeThickness="2" Canvas.Top="21" Canvas.Left="11" StartPoint="0,0" EndPoint="12,0" RenderTransformOrigin="0, 0">
+                        <Line.RenderTransform>
+                            <RotateTransform Angle="45"/>
+                        </Line.RenderTransform>
+                    </Line>
+                    <TextBlock Text="Pehrsson" Canvas.Top="11" Canvas.Left="37" FontWeight="DemiBold" FontSize="13" Foreground="{DynamicResource ForegroundBrush}"/>
+                    <TextBlock Text="Sea" Canvas.Top="17" Canvas.Left="21" FontWeight="DemiBold" FontSize="18" Foreground="{DynamicResource ForegroundBrush}"/>
+                    <TextBlock Text="M" Canvas.Top="22.4" Canvas.Left="54" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource ForegroundBrush}"/>
+                    <TextBlock Text="apper" Canvas.Top="17.5" Canvas.Left="66" FontWeight="DemiBold" FontSize="18" Foreground="{DynamicResource ForegroundBrush}"/>
+                </Canvas>
+                <Button Height="48" Command="{Binding LoadChartCommand}" Margin="5, 0" >
+                    <TextBlock Text="{x:Static lang:Resources.LoadChart}" FontSize="11" TextAlignment="Center" Height="27" Foreground="{DynamicResource ForegroundBrush}"/>
+                </Button>
+                <TextBox FontSize="12" Text="{Binding Name, FallbackValue=Welcome to SeaMapper nautical chart software!}" TextWrapping="Wrap" Background="{DynamicResource BackgroundBrush}" Padding="2, 0" Height="48" Margin="5, 0" Foreground="{DynamicResource ForegroundBrush}" />
+                <StackPanel Orientation="Vertical" Margin="0, 1">
+                    <StackPanel Orientation="Horizontal" Height="20" Margin="0, 3, 0, 0">
+                        <TextBox x:Name="NG" Text="{Binding NG, FallbackValue=00}" Width="30" FontSize="14" MinHeight="22" FontFamily="Arial" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                        <TextBlock Text="°" FontSize="25" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -4" Foreground="{DynamicResource ForegroundBrush}"/>
+
+                        <TextBox x:Name="NM" Text="{Binding NM, FallbackValue=00}" Width="30" FontSize="14" FontFamily="Arial" MinHeight="22" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                        <TextBlock Text="," FontSize="21" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -2" Foreground="{DynamicResource ForegroundBrush}"/>
+
+                        <TextBox x:Name="NTh" Text="{Binding NTh, FallbackValue=00}" Width="30" FontSize="14" FontFamily="Arial" MinHeight="22" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                        <TextBlock Text="'N" FontSize="21" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -2" Foreground="{DynamicResource ForegroundBrush}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Height="20" Margin="0, 3">
+                        <TextBox x:Name="EG" Text="{Binding EG, FallbackValue=00}" Width="30" FontSize="14" FontFamily="Arial" MinHeight="22" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                        <TextBlock Text="°" FontSize="25" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -4" Foreground="{DynamicResource ForegroundBrush}"/>
+
+                        <TextBox x:Name="EM" Text="{Binding EM, FallbackValue=00}" Width="30" FontSize="14" FontFamily="Arial" MinHeight="22" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                        <TextBlock Text="," FontSize="20" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -2" Foreground="{DynamicResource ForegroundBrush}"/>
+
+                        <TextBox x:Name="ETh" Text="{Binding ETh, FallbackValue=00}" Width="30" FontSize="14" FontFamily="Arial" MinHeight="22" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                        <TextBlock Text="'E" FontSize="20" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -2" Foreground="{DynamicResource ForegroundBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+                <Button Height="48" Click="Button_Click" Margin="5, 0">
+                    <TextBlock Text="{x:Static lang:Resources.PositionUpdate}" TextAlignment="Center" FontSize="11" Height="27" Foreground="{DynamicResource ForegroundBrush}" />
+                </Button>
+            </StackPanel>
+            <ScrollViewer x:Name="Scroller"
+                          HorizontalScrollBarVisibility="Auto">
+                <LayoutTransformControl x:Name="zoomHost" >
+                    <Canvas x:Name="canvas" Width="{Binding CanvasWidth}" Height="{Binding CanvasHeight}" Cursor="Cross" VerticalAlignment="Top" HorizontalAlignment="Left" PointerPressed="OnPointerPressed"
+                            PointerMoved="OnPointerMoved"
+                            PointerReleased="OnPointerReleased"
+                            PointerWheelChanged="OnPointerWheelChanged">
+
+                        <Image Source="{Binding Chart.ActiveChart}" Width="{Binding $parent[Canvas].Width}"
+                               Height="{Binding $parent[Canvas].Height}"
+                               RenderOptions.BitmapInterpolationMode="HighQuality"
+                               Canvas.Top="0"
+                               Canvas.Left="0"
+                               Stretch="None"
+                               x:Name="bild"/>
+
+                        <Path Stroke="Black" StrokeThickness="3" Fill="Red">
+                            <Path.Data>
+                                <EllipseGeometry
+                                Center="{Binding ClickPos.AsPoint}"
+                                RadiusX="10"
+                                RadiusY="10" />
+                            </Path.Data>
+                        </Path>
+
+                        <ItemsControl ItemsSource="{Binding RouteFile.NavLines}" Name="Navlines" Canvas.Left="0"
+                                      Canvas.Top="0"
+                                      Width="{Binding $parent[Canvas].Width}"
+                                      Height="{Binding $parent[Canvas].Height}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <Grid />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                            <ItemsControl.Styles>
+                            </ItemsControl.Styles>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="local:NavLine">
+                                    <Line StartPoint="{Binding Point1.AsPoint}" EndPoint="{Binding Point2.AsPoint}" StrokeThickness="3" Stroke="Black"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <ItemsControl ItemsSource="{Binding RouteFile.Waypoints}" Name="Waypoints" Canvas.Left="0"
+                                      Canvas.Top="0"
+                                      Width="{Binding $parent[Canvas].Width}"
+                                      Height="{Binding $parent[Canvas].Height}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <Canvas />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                            <ItemsControl.Styles>
+                                <Style Selector="#Waypoints > ContentPresenter" x:DataType="local:WayPoint">
+                                    <Setter Property="Canvas.Left" Value="{Binding X}" />
+                                    <Setter Property="Canvas.Top" Value="{Binding Y}" />
+                                </Style>
+                            </ItemsControl.Styles>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="local:WayPoint">
+                                    <Thumb Width="20"
+                                           Height="20"
+                                           Margin="-10,-10,0,0"
+                                           Cursor="Hand"
+                                           ZIndex="100"
+                                           DragDelta="Thumb_DragDelta"
+                                           DragCompleted="Thumb_DragCompleted">
+                                        <Thumb.Template>
+                                            <ControlTemplate>
+                                                <Border>
+                                                    <Ellipse Stroke="Black"
+                                                             StrokeThickness="3"
+                                                             Fill="Transparent"
+                                                             Width="20"
+                                                             Height="20"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                    </Canvas>
+                </LayoutTransformControl>
+            </ScrollViewer>
+        </DockPanel>
+        <Slider Grid.Column="0" Orientation="Horizontal" Minimum="0.0001" Maximum="1" Value="0.5" x:Name="ZoomSlider" Grid.Row="0" VerticalAlignment="Bottom" HorizontalAlignment="Right" Width="200" Margin="20, 5" ValueChanged="ZoomSlider_ValueChanged" />
+    </Grid>
+</UserControl>

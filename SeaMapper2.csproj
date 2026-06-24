@@ -1,0 +1,65 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <SelfContained>true</SelfContained>
+    <Platforms>AnyCPU</Platforms>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Icon>res/SeaMapperIconNew.ico</Icon>
+    <ApplicationIcon>res/SeaMapperIconNew.ico</ApplicationIcon>
+    <Version>2.0.0.2</Version>
+    <PublishReadyToRun>true</PublishReadyToRun>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Models\" />
+    <AvaloniaResource Include="res\SeaMapperIcon64.png" />
+    <AvaloniaResource Include="res\Document64.png" />
+    <AvaloniaResource Include="res\Open64.png" />
+    <AvaloniaResource Include="res\bild.jpg" />
+    <!-- <AvaloniaResource Include="Documents\**" />
+    <AvaloniaResource Include="MDI\**" /> -->
+    <AvaloniaResource Include="MDI\ControlFont.ttf" />
+    <AvaloniaResource Include="res\compass.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.0.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.0.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.2" />
+    <!-- <PackageReference Include="Avalonia.Build.Tasks" Version="11.0.0" PrivateAssets="All" /> -->
+    <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
+    <!-- <PackageReference Include="Avalonia.Diagnostics" Version="11.3.12">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference> -->
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.3" />
+  </ItemGroup>
+
+
+  <!-- Translations -->
+  <ItemGroup>
+    <EmbeddedResource Update="Lang\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <PublicClass>true</PublicClass>
+      <!--<LastGenOutput>Lang\Resources.Designer.cs</LastGenOutput>-->
+      <!--<StronglyTypedFileName>$(IntermediateOutputPath)\Resources.Designer.cs</StronglyTypedFileName>-->
+      <!-- Får en warning att denna fil är specifierad fler gånger vet inte var dock, Det finns bara denna i hela projektet -->
+      <StronglyTypedFileName>Lang\Resources.Designer.cs</StronglyTypedFileName>
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>SeaMapper2.Lang</StronglyTypedNamespace>
+      <StronglyTypedClassName>Resources</StronglyTypedClassName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="res\SeaMapperIcon64.png" />
+    <EmbeddedResource Include="MDI\ControlFont.ttf" />
+    <EmbeddedResource Include="res\SeaMapperDefault.png" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Greeting" xml:space="preserve">
+    <value>Welcome to SeaMapper nautical chart software!</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="OpenChartFile" xml:space="preserve">
+    <value>Open Chart</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="SaveAs" xml:space="preserve">
+    <value>Save As…</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SaveAll" xml:space="preserve">
+    <value>Save All</value>
+  </data>
+  <data name="Properties" xml:space="preserve">
+    <value>Properties</value>
+  </data>
+  <data name="PageSetup" xml:space="preserve">
+    <value>Page Setup…</value>
+  </data>
+  <data name="PrintPreview" xml:space="preserve">
+    <value>Print Preview</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>Print</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Send…</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="RoutePlanner" xml:space="preserve">
+    <value>Route Planner</value>
+  </data>
+  <data name="ShowCompass" xml:space="preserve">
+    <value>Show Compass</value>
+  </data>
+  <data name="SetupMap" xml:space="preserve">
+    <value>Setup Map…</value>
+  </data>
+  <data name="Hinder" xml:space="preserve">
+    <value>Navigation - Obstacles</value>
+  </data>
+  <data name="Farled" xml:space="preserve">
+    <value>Navigation - Fairway</value>
+  </data>
+  <data name="Vajning" xml:space="preserve">
+    <value>Navigation - Giving Way</value>
+  </data>
+  <data name="Ovrigt" xml:space="preserve">
+    <value>Navigation - Other</value>
+  </data>
+  <data name="Window" xml:space="preserve">
+    <value>Window</value>
+  </data>
+  <data name="NewWindow" xml:space="preserve">
+    <value>New Window</value>
+  </data>
+  <data name="Cascade" xml:space="preserve">
+    <value>Cascade</value>
+  </data>
+  <data name="TileH" xml:space="preserve">
+    <value>Tile Horizontal</value>
+  </data>
+  <data name="TileV" xml:space="preserve">
+    <value>Tile Vertical</value>
+  </data>
+  <data name="ArrIcon" xml:space="preserve">
+    <value>Arrange Icon</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="MDIView" xml:space="preserve">
+    <value>MDI View</value>
+  </data>
+  <data name="TabbedView" xml:space="preserve">
+    <value>Tabbed View</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Light Theme</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Dark Theme</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Fullscreen</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="Contents" xml:space="preserve">
+    <value>Contents</value>
+  </data>
+  <data name="SearchForHelp" xml:space="preserve">
+    <value>Search For Help On…</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>About SeaMapper…</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="LoadChart" xml:space="preserve">
+    <value>Load
+Chart</value>
+  </data>
+  <data name="PositionUpdate" xml:space="preserve">
+    <value>Position
+Update</value>
+  </data>
+  <data name="SDIView" xml:space="preserve">
+    <value>SDI Interface</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Cut" xml:space="preserve">
+    <value>Cut</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Paste" xml:space="preserve">
+    <value>Paste</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Minimize</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name:</value>
+  </data>
+  <data name="Path" xml:space="preserve">
+    <value>Path:</value>
+  </data>
+  <data name="Width" xml:space="preserve">
+    <value>Distance W - E:</value>
+  </data>
+  <data name="Height" xml:space="preserve">
+    <value>Distance N - S:</value>
+  </data>
+  <data name="Before" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="LoadRoute" xml:space="preserve">
+    <value>Load Route</value>
+  </data>
+  <data name="StartRoute" xml:space="preserve">
+    <value>Start Route</value>
+  </data>
+  <data name="RouteDist" xml:space="preserve">
+    <value>Route Distance:</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Redo" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="ToList" xml:space="preserve">
+    <value>Export List</value>
+  </data>
+  <data name="StopRoute" xml:space="preserve">
+    <value>Stop Route</value>
+  </data>
+  <data name="SaveRouteText" xml:space="preserve">
+    <value>Do you want to save route?</value>
+  </data>
+  <data name="SaveRoute" xml:space="preserve">
+    <value>Save Route?</value>
+  </data>
+  <data name="SaveCurrentRoute" xml:space="preserve">
+    <value>Do you want to save the current route?</value>
+  </data>
+  <data name="UnsavedChanges" xml:space="preserve">
+    <value>Unsaved Changes</value>
+  </data>
+  <data name="SaveRouteTitle" xml:space="preserve">
+    <value>Save Route</value>
+  </data>
+  <data name="TextPreview" xml:space="preserve">
+    <value>Text Preview</value>
+  </data>
+  <data name="Compass" xml:space="preserve">
+    <value>Compass</value>
+  </data>
+  <data name="SeaMapperDefault" xml:space="preserve">
+    <value>SeaMapperDefault</value>
+  </data>
+  <data name="Coordinates" xml:space="preserve">
+    <value>Coordinates:</value>
+  </data>
+  <data name="UpperLeft" xml:space="preserve">
+    <value>Upper Left:</value>
+  </data>
+  <data name="LowerRight" xml:space="preserve">
+    <value>Lower Right:</value>
+  </data>
+  <data name="ChangeCoordinates" xml:space="preserve">
+    <value>Change Coordinates</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="NewChart" xml:space="preserve">
+    <value>Create New Chart</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="OpenChartImage" xml:space="preserve">
+    <value>Open Chart Image</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="SaveProject" xml:space="preserve">
+    <value>Save Project</value>
+  </data>
+  <data name="SeaMapperChart" xml:space="preserve">
+    <value>SeaMapper2 Chart</value>
+  </data>
+  <data name="Chart" xml:space="preserve">
+    <value>Chart</value>
+  </data>
+  <data name="GenerateCoords" xml:space="preserve">
+    <value>Generate Coordinates</value>
+  </data>
+  <data name="ClickUL" xml:space="preserve">
+    <value>Click on a known position near the upper left corner of the map, type in the coordinate, and then click 'Next'.</value>
+  </data>
+  <data name="NotCoord" xml:space="preserve">
+    <value>Wasn't able to read coordinate, test again</value>
+  </data>
+  <data name="ClickLR" xml:space="preserve">
+    <value>Click on a known position near the bottom right corner of the map, type in the coordinate, and then click 'Finish'.</value>
+  </data>
+  <data name="Finish" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="NotCoord2" xml:space="preserve">
+    <value>Wasn't able to read coordinate or the coordinate is the same as before, test again</value>
+  </data>
+  <data name="OpenRouteFile" xml:space="preserve">
+    <value>Open SeaMapper Route</value>
+  </data>
+  <data name="SeaMapperRoute" xml:space="preserve">
+    <value>SeaMapper Route</value>
+  </data>
+  <data name="Route" xml:space="preserve">
+    <value>Route</value>
+  </data>
+  <data name="Document" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="UpdatePosition" xml:space="preserve">
+    <value>Update Position</value>
+  </data>
+  <data name="TextFile" xml:space="preserve">
+    <value>Text File</value>
+  </data>
+</root>

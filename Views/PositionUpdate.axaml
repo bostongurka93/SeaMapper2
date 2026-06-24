@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lang="using:SeaMapper2.Lang"
+        mc:Ignorable="d" d:DesignWidth="200" d:DesignHeight="50"
+        x:Class="SeaMapper2.Views.PositionUpdateWindow" SizeToContent="WidthAndHeight" CanResize="False">
+    <StackPanel Orientation="Horizontal">
+        <StackPanel Orientation="Vertical" Margin="0, 1">
+            <StackPanel Orientation="Horizontal" Height="20" Margin="4, 3, 0, 0">
+                <TextBox x:Name="NG" Width="30" FontSize="14" MinHeight="22" FontFamily="Arial" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                <TextBlock Text="°" FontSize="25" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -4" Foreground="{DynamicResource ForegroundBrush}"/>
+
+                <TextBox x:Name="NM" Width="30" FontSize="14" FontFamily="Arial" MinHeight="22" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                <TextBlock Text="," FontSize="21" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -2" Foreground="{DynamicResource ForegroundBrush}"/>
+
+                <TextBox x:Name="NTh" Width="30" FontSize="14" FontFamily="Arial" MinHeight="22" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                <TextBlock Text="'N" FontSize="21" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -2" Foreground="{DynamicResource ForegroundBrush}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Height="20" Margin="4, 3, 0, 3">
+                <TextBox x:Name="EG"  Width="30" FontSize="14" FontFamily="Arial" MinHeight="22" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                <TextBlock Text="°" FontSize="25" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -4" Foreground="{DynamicResource ForegroundBrush}"/>
+
+                <TextBox x:Name="EM" Width="30" FontSize="14" FontFamily="Arial" MinHeight="22" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                <TextBlock Text="," FontSize="20" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -2" Foreground="{DynamicResource ForegroundBrush}"/>
+
+                <TextBox x:Name="ETh" Width="30" FontSize="14" FontFamily="Arial" MinHeight="22" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                <TextBlock Text="'N" FontSize="20" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -2" Foreground="{DynamicResource ForegroundBrush}"/>
+            </StackPanel>
+        </StackPanel>
+        <Button Height="48" Margin="5, 0" x:Name="PosUpdateButton">
+            <TextBlock Text="{x:Static lang:Resources.PositionUpdate}" TextAlignment="Center" FontSize="11" Height="27" Foreground="{DynamicResource ForegroundBrush}" />
+        </Button>
+        <Button Height="48" Margin="5, 0" x:Name="CloseButton">
+            <TextBlock Text="{x:Static lang:Resources.Close}" TextAlignment="Center" FontSize="11" Height="11" Foreground="{DynamicResource ForegroundBrush}" />
+        </Button>
+    </StackPanel>
+</Window>

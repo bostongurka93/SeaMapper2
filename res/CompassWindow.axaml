@@ -1,0 +1,13 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" Width="200" Height="100"
+        x:Class="SeaMapper2.res.CompassWindow" CanResize="False">
+  <Canvas Background="{DynamicResource BackgroundBrush}" x:Name="canvas">
+    <Image x:Name="Comp1" Height="100" Source="/res/compass.png"/>
+    <Image x:Name="Comp2" Height="100" Source="/res/compass.png"/>
+    <Image x:Name="Comp3" Height="100" Source="/res/compass.png" />
+    <Line Stroke="Orange" StartPoint="100 80" EndPoint="100 100" StrokeThickness="5"/>
+  </Canvas>
+</Window>

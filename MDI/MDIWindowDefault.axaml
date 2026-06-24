@@ -1,0 +1,329 @@
+<UserControl x:Class="SeaMapper2.MDI.MDIWindowDefault"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SeaMapper2.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="using:SeaMapper2.MDI"
+             xmlns:lang="using:SeaMapper2.Lang"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800"
+             x:DataType="local:MDIWindow">
+
+    <UserControl.Resources>
+        <ControlTheme x:Key="ThumbTheme" TargetType="Thumb">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{DynamicResource SliderThumbCornerRadius}"/>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+    </UserControl.Resources>
+
+    <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Transparent" Classes.maximized="{Binding IsMaximized}" Classes.minimized="{Binding IsMinimized}">
+        <Grid.Styles>
+            <Style Selector="Grid.maximized">
+                <Setter Property="Margin" Value="-8" />    
+            </Style>
+            <Style Selector="Grid.minimized">
+                <Setter Property="Margin" Value="-8" />    
+            </Style>    
+        </Grid.Styles>
+        <Border BorderBrush="{DynamicResource MiddleBrush}" BorderThickness="1"
+                Background="White"
+                ZIndex="-1"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Margin="8">
+            <DockPanel>
+                <Border Background="{DynamicResource BackgroundBrush}" DockPanel.Dock="Top" Padding="5" Height="35">
+                    <DockPanel>
+                        <Button IsEnabled="{Binding CanClose}" DockPanel.Dock="Right" Margin="0, -5, -5, -5" Width="45" Command="{Binding Exit}" Height="35" Background="Transparent">
+                            <TextBlock TextAlignment="Center" FontSize="20" Padding="0, 10, 0, 0" AutomationProperties.Name="Close Window" Text="X" Classes.isActive="{Binding IsActive}" FontFamily="avares://SeaMapper2/MDI/ControlFont.ttf#ControlFont" ToolTip.Tip="{x:Static lang:Resources.Close}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="-9, -8">
+                                <TextBlock.Styles>
+                                    <Style Selector="TextBlock:pointerover">
+                                        <Setter Property="Background" Value="Red" />
+                                    </Style>
+                                    <Style Selector="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource MiddleBrush}" />
+                                    </Style>
+                                    <Style Selector="TextBlock.isActive">
+                                        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"></Setter>
+                                    </Style>
+                                </TextBlock.Styles>
+                            </TextBlock>
+                        </Button>
+                        <Button IsEnabled="{Binding CanMaximize}" DockPanel.Dock="Right" Margin="0, -5"  Width="45" Command="{Binding Maximize}" Height="35" Background="Transparent">
+                            <TextBlock TextAlignment="Center" FontSize="20"  Padding="0, 10, 0, 0" Classes.isActive="{Binding IsActive}" Classes.isMaximized="{Binding IsMaximized}" Classes.isMinimized="{Binding IsMinimized}" FontFamily="avares://SeaMapper2/MDI/ControlFont.ttf#ControlFont" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="-9, -8">
+                                <TextBlock.Styles>
+                                    <Style Selector="TextBlock:pointerover">
+                                        <Setter Property="Background" Value="{DynamicResource BackgroundOverlay}" />
+                                    </Style>
+                                    <Style Selector="TextBlock" >
+                                        <Setter Property="Text" Value="H"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource MiddleBrush}"/>
+                                    </Style>
+                                    <Style Selector="TextBlock.isActive">
+                                        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"></Setter>
+                                    </Style>
+                                    <Style Selector="TextBlock.isMaximized">
+                                        <Setter Property="Text" Value="h"></Setter>
+                                    </Style>
+                                    <Style Selector="TextBlock.isMinimized">
+                                        <Setter Property="Text" Value="H"></Setter>
+                                    </Style>
+                                </TextBlock.Styles>
+                            </TextBlock>
+                        </Button>
+                        <Button IsEnabled="{Binding CanMinimize}" DockPanel.Dock="Right" Margin="0, -5" Width="45" Command="{Binding Minimize}" Height="35" Background="Transparent">
+                            <TextBlock TextAlignment="Center" FontSize="20"  Padding="0, 10, 0, 0" AutomationProperties.Name="Minimize Window" Classes.isActive="{Binding IsActive}" Classes.isMinimized="{Binding IsMinimized}" FontFamily="avares://SeaMapper2/MDI/ControlFont.ttf#ControlFont" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="-9, -8" ToolTip.Tip="{x:Static lang:Resources.Minimize}">
+                                <TextBlock.Styles>
+                                    <Style Selector="TextBlock:pointerover">
+                                        <Setter Property="Background" Value="{DynamicResource BackgroundOverlay}" />
+                                    </Style>
+                                    <Style Selector="TextBlock">
+                                        <Setter Property="Text" Value="-"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource MiddleBrush}"/>
+                                    </Style>
+                                    <Style Selector="TextBlock.isActive">
+                                        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+                                    </Style>
+                                    <Style Selector="TextBlock.isMinimized">
+                                        <Setter Property="Text" Value="h" />
+                                    </Style>
+                                </TextBlock.Styles>
+                            </TextBlock>
+                        </Button>
+                        <Thumb
+                        Height="35"
+                        Margin="0, 0, 0, 0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Top"
+                        DragDelta="ThumbMove_DragDelta"
+                        Cursor="Arrow"
+                        Background="Transparent" Opacity="1"
+                        IsEnabled="True"
+                        DoubleTapped="Thumb_PreviewMouseLeftButtonDown"
+                        Classes.active="{Binding IsActive}">
+                        <Thumb.Styles>
+                            <Style Selector="Thumb">
+                                <Setter Property="Foreground" Value="{DynamicResource MiddleBrush}" />    
+                            </Style>
+                            <Style Selector="Thumb.active">
+                                <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+                            </Style>    
+                        </Thumb.Styles>
+                            <Thumb.Template>
+                                <ControlTemplate TargetType="Thumb">
+                                    <DockPanel Background="Transparent" x:DataType="local:MDIWindow">
+                                        <Button DockPanel.Dock="Left" MaxWidth="25" Height="25" Margin="0, -11, 0, 0" Padding="0" Background="Transparent">
+                                            <Image Source="{Binding Icon}" />
+                                        </Button>
+                                        <TextBlock Text="{Binding Title, FallbackValue=Titel}"
+                                                   VerticalAlignment="Center"
+                                                   Margin="8,0,0,8"
+                                                   FontSize="17"/>
+                                    </DockPanel>
+                                </ControlTemplate>
+                            </Thumb.Template>
+                        </Thumb>
+                    </DockPanel>
+                </Border>
+                <Grid>
+                    <ContentControl Content="{Binding Document}"/>
+                </Grid>
+            </DockPanel>
+        </Border>
+
+        <Thumb
+        Height="8"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Bottom"
+        DragDelta="ThumbS_DragDelta"
+        Background="Black" Opacity="0"
+        Classes.isMaximized="{Binding IsMinimized}"
+        Classes.isMinimized="{Binding IsMaximized}"
+        Theme="{StaticResource ThumbTheme}"
+        Cursor="SizeNorthSouth">
+            <Thumb.Styles>
+                <Style Selector="Thumb">
+                    <Setter Property="IsEnabled" Value="True"/>
+                </Style>
+                <Style Selector="Thumb.isMinimized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+                <Style Selector="Thumb.isMaximized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+            </Thumb.Styles>
+        </Thumb>
+
+        <Thumb
+        Height="8"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Top"
+        DragDelta="ThumbN_DragDelta"
+        Background="Black" Opacity="0"
+        Classes.isMaximized="{Binding IsMinimized}"
+        Classes.isMinimized="{Binding IsMaximized}"
+        Theme="{StaticResource ThumbTheme}"
+        Cursor="SizeNorthSouth">
+            <Thumb.Styles>
+                <Style Selector="Thumb">
+                    <Setter Property="IsEnabled" Value="True"/>
+                </Style>
+                <Style Selector="Thumb.isMinimized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+                <Style Selector="Thumb.isMaximized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+            </Thumb.Styles>
+        </Thumb>
+
+        <Thumb
+        Width="8"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Stretch"
+        DragDelta="ThumbW_DragDelta"
+        Background="Black" Opacity="0"
+        Theme="{StaticResource ThumbTheme}"
+        Classes.isMaximized="{Binding IsMinimized}"
+        Classes.isMinimized="{Binding IsMaximized}"
+        Cursor="SizeWestEast">
+            <Thumb.Styles>
+                <Style Selector="Thumb">
+                    <Setter Property="IsEnabled" Value="True"/>
+                </Style>
+                <Style Selector="Thumb.isMinimized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+                <Style Selector="Thumb.isMaximized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+            </Thumb.Styles>
+        </Thumb>
+
+        <Thumb
+        Width="8"
+        HorizontalAlignment="Right"
+        VerticalAlignment="Stretch"
+        DragDelta="ThumbE_DragDelta"
+        Background="Black" Opacity="0"
+        Theme="{StaticResource ThumbTheme}"
+        Classes.isMaximized="{Binding IsMinimized}"
+        Classes.isMinimized="{Binding IsMaximized}"
+        Cursor="SizeWestEast">
+            <Thumb.Styles>
+                <Style Selector="Thumb">
+                    <Setter Property="IsEnabled" Value="True"/>
+                </Style>
+                <Style Selector="Thumb.isMinimized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+                <Style Selector="Thumb.isMaximized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+            </Thumb.Styles>
+        </Thumb>
+
+        <Thumb
+        Width="8"
+        Height="8"
+        HorizontalAlignment="Right"
+        VerticalAlignment="Bottom"
+        DragDelta="ThumbSE_DragDelta"
+        Background="Red" Opacity="0"
+        Theme="{StaticResource ThumbTheme}"
+        Classes.isMaximized="{Binding IsMinimized}"
+        Classes.isMinimized="{Binding IsMaximized}"
+        Cursor="BottomRightCorner">
+            <Thumb.Styles>
+                <Style Selector="Thumb">
+                    <Setter Property="IsEnabled" Value="True"/>
+                </Style>
+                <Style Selector="Thumb.isMinimized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+                <Style Selector="Thumb.isMaximized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+            </Thumb.Styles>
+        </Thumb>
+
+        <Thumb
+        Width="8"
+        Height="8"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Top"
+        DragDelta="ThumbNE_DragDelta"
+        Background="Red" Opacity="0"
+        Theme="{StaticResource ThumbTheme}"
+        Classes.isMaximized="{Binding IsMinimized}"
+        Classes.isMinimized="{Binding IsMaximized}"
+        Cursor="TopRightCorner">
+            <Thumb.Styles>
+                <Style Selector="Thumb">
+                    <Setter Property="IsEnabled" Value="True"/>
+                </Style>
+                <Style Selector="Thumb.isMinimized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+                <Style Selector="Thumb.isMaximized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+            </Thumb.Styles>
+        </Thumb>
+
+        <Thumb
+        Width="8"
+        Height="8"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Bottom"
+        DragDelta="ThumbSW_DragDelta"
+        Background="Red" Opacity="0"
+        Theme="{StaticResource ThumbTheme}"
+        Classes.isMaximized="{Binding IsMinimized}"
+        Classes.isMinimized="{Binding IsMaximized}"
+        Cursor="BottomLeftCorner">
+            <Thumb.Styles>
+                <Style Selector="Thumb">
+                    <Setter Property="IsEnabled" Value="True"/>
+                </Style>
+                <Style Selector="Thumb.isMinimized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+                <Style Selector="Thumb.isMaximized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+            </Thumb.Styles>
+        </Thumb>
+
+        <Thumb
+        Width="8"
+        Height="8"
+        HorizontalAlignment="Right"
+        VerticalAlignment="Top"
+        DragDelta="ThumbNW_DragDelta"
+        Background="Red" Opacity="0"
+        Theme="{StaticResource ThumbTheme}"
+        Classes.isMaximized="{Binding IsMinimized}"
+        Classes.isMinimized="{Binding IsMaximized}"
+        Cursor="TopLeftCorner">
+            <Thumb.Styles>
+                <Style Selector="Thumb">
+                    <Setter Property="IsEnabled" Value="True"/>
+                </Style>
+                <Style Selector="Thumb.isMinimized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+                <Style Selector="Thumb.isMaximized">
+                    <Setter Property="IsEnabled" Value="False"></Setter>
+                </Style>
+            </Thumb.Styles>
+        </Thumb>
+    </Grid>
+</UserControl>

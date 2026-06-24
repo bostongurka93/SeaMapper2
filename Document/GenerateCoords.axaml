@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SeaMapper2.Document.GenerateCoords"
+        SizeToContent="WidthAndHeight" CanResize="False">
+  <StackPanel Orientation="Vertical" Margin="4">
+    <TextBlock x:Name="InstructionLabel"></TextBlock>
+      <StackPanel Orientation="Vertical" Margin="0, 1">
+            <StackPanel Orientation="Horizontal" Height="20" Margin="4, 3, 0, 0">
+                <TextBox x:Name="NG" Width="30" FontSize="14" MinHeight="22" FontFamily="Arial" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                <TextBlock Text="°" FontSize="25" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -4" Foreground="{DynamicResource ForegroundBrush}"/>
+
+                <TextBox x:Name="NM" Width="30" FontSize="14" FontFamily="Arial" MinHeight="22" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                <TextBlock Text="," FontSize="21" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -2" Foreground="{DynamicResource ForegroundBrush}"/>
+
+                <TextBox x:Name="NTh" Width="30" FontSize="14" FontFamily="Arial" MinHeight="22" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                <TextBlock Text="'N" FontSize="21" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -2" Foreground="{DynamicResource ForegroundBrush}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Height="20" Margin="4, 3, 0, 3">
+                <TextBox x:Name="EG"  Width="30" FontSize="14" FontFamily="Arial" MinHeight="22" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                <TextBlock Text="°" FontSize="25" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -4" Foreground="{DynamicResource ForegroundBrush}"/>
+
+                <TextBox x:Name="EM" Width="30" FontSize="14" FontFamily="Arial" MinHeight="22" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                <TextBlock Text="," FontSize="20" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -2" Foreground="{DynamicResource ForegroundBrush}"/>
+
+                <TextBox x:Name="ETh" Width="30" FontSize="14" FontFamily="Arial" MinHeight="22" Padding="2" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                <TextBlock Text="'E" FontSize="20" FontFamily="Arial" FontWeight="ExtraLight" Margin="0, -2" Foreground="{DynamicResource ForegroundBrush}"/>
+            </StackPanel>
+        </StackPanel>
+        <Button Height="48" Margin="5, 0" x:Name="NextButton">
+            <TextBlock x:Name="NextButtonLabel" TextAlignment="Center" FontSize="11" Height="27" Foreground="{DynamicResource ForegroundBrush}" />
+        </Button>
+  </StackPanel>
+</Window>

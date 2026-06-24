@@ -1,0 +1,134 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SeaMapper2.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lang="using:SeaMapper2.Lang"
+        xmlns:mdi="using:SeaMapper2.MDI"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="SeaMapper2.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/res/SeaMapperIcon64.png"
+        Title="SeaMapper2"
+        RequestedThemeVariant="{Binding Theme}">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+    <NativeMenu.Menu>
+        <NativeMenu>
+            <NativeMenuItem Header="{x:Static lang:Resources.File}" Gesture="{OnPlatform Windows=Alt+F}">
+                <NativeMenu>
+                    <NativeMenuItem Header="{x:Static lang:Resources.New}" Gesture="{OnPlatform Ctrl+N, macOS=Meta+N}" Command="{Binding New}" IsEnabled="True" IsVisible="True"/>
+                    <NativeMenuItem Header="{x:Static lang:Resources.OpenChartFile}" Gesture="{OnPlatform Ctrl+O, macOS=Meta+O}" Command="{Binding OpenCommand}" />
+                    <NativeMenuItemSeparator/>
+                    <NativeMenuItem Header="{x:Static lang:Resources.Exit}" Command="{Binding Exit}"/>
+                </NativeMenu>
+            </NativeMenuItem>
+            <NativeMenuItem Header="{x:Static lang:Resources.Tools}" Gesture="{OnPlatform Windows=Alt+T}">
+                <NativeMenu>
+                    <NativeMenuItem Header="{x:Static lang:Resources.RoutePlanner}" Command="{Binding RoutePlanner}" />
+                    <NativeMenuItem Header="{x:Static lang:Resources.ShowCompass}" Command="{Binding Compass}" />
+                    <NativeMenuItemSeparator/>
+                    <NativeMenuItem Header="{x:Static lang:Resources.LoadChart}" Command="{Binding LoadChartCommand}"/>
+                    <NativeMenuItem Header="{x:Static lang:Resources.PositionUpdate}" Command="{Binding PositionUpdateCommand}"/>
+                    <NativeMenuItemSeparator/>
+                    <NativeMenuItem Header="{x:Static lang:Resources.SetupMap}" Command="{Binding Setup}" />
+                    <NativeMenuItemSeparator/>
+                    <NativeMenuItem Header="{x:Static lang:Resources.Hinder}" Command="{Binding Hinder}"/>
+                    <NativeMenuItem Header="{x:Static lang:Resources.Farled}" Command="{Binding Farled}"/>
+                    <NativeMenuItem Header="{x:Static lang:Resources.Vajning}" Command="{Binding Vajning}"/>
+                    <NativeMenuItem Header="{x:Static lang:Resources.Ovrigt}" Command="{Binding Ovrigt}"/>
+                </NativeMenu>
+            </NativeMenuItem>
+            <NativeMenuItem Header="{x:Static lang:Resources.Window}" Gesture="{OnPlatform Windows=Alt+W}">
+                <NativeMenu>
+                    <NativeMenuItem Header="{x:Static lang:Resources.Cascade}" Command="{Binding Cascade}"/>
+                    <NativeMenuItem Header="{x:Static lang:Resources.TileH}" Command="{Binding TileH}"/>
+                    <NativeMenuItem Header="{x:Static lang:Resources.TileV}" Command="{Binding TileV}"/>
+                    <NativeMenuItem Header="{x:Static lang:Resources.ArrIcon}" Command="{Binding ArrIcon}"/>
+                    <NativeMenuItemSeparator/>
+                    <NativeMenuItem Header="{x:Static lang:Resources.Theme}">
+                        <NativeMenu>
+                            <NativeMenuItem Header="{x:Static lang:Resources.MDIView}" Command="{Binding MDIView}" IsChecked="{Binding IsMDI}"/>
+                            <NativeMenuItem Header="{x:Static lang:Resources.TabbedView}" Command="{Binding TabbedView}" IsChecked="{Binding IsTabbed}"/>
+                            <NativeMenuItem Header="{x:Static lang:Resources.Light}" Command="{Binding Light}" IsChecked="{Binding IsLight}"/>
+                            <NativeMenuItem Header="{x:Static lang:Resources.Dark}" Command="{Binding Dark}" IsChecked="{Binding IsDark}"/>
+                        </NativeMenu>
+                    </NativeMenuItem>
+                    <NativeMenuItem Header="{x:Static lang:Resources.Fullscreen}" IsChecked="False" Command="{Binding Fullscreen}"/>
+                </NativeMenu>
+            </NativeMenuItem>
+        </NativeMenu>
+    </NativeMenu.Menu>
+
+    <DockPanel>
+        <NativeMenuBar DockPanel.Dock="Top" Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource ForegroundBrush}"/>
+
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="25" Background="{DynamicResource BackgroundBrush}">
+            <StackPanel.Styles>
+                <Style Selector="StackPanel">
+                    <Setter Property="IsVisible" Value="{Binding IsMDI}"/>    
+                </Style>    
+            </StackPanel.Styles>
+            <Button Command="{Binding New}" ToolTip.Tip="{x:Static lang:Resources.New}" Background="Transparent">
+                <Image Source="/res/Document64.png" Width="16" Height="16" Stretch="Uniform" x:Name="NewButton"/>
+            </Button>
+            <Button Command="{Binding OpenCommand}" ToolTip.Tip="{x:Static lang:Resources.Open}" Background="Transparent">
+                <Image Source="/res/Open64.png" Width="16" Height="16" Stretch="Uniform" x:Name="OpenButton"/>
+            </Button>
+            <Separator Width="1" Height="17" Background="{DynamicResource LightBrush}"/>
+            <TextBlock Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource ForegroundBrush}" IsEnabled="False" FontSize="19" FontFamily="Courier New" TextAlignment="Center" Width="320" Margin="4, 0" Text="{Binding Coords}"/> <!--00° 00,000'N 00° 00,000'E-->
+            <Separator Width="1" Height="17" Background="{DynamicResource LightBrush}"/>
+            <TextBlock Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource ForegroundBrush}" IsEnabled="False" FontSize="19" FontFamily="Courier New" TextAlignment="Center" Margin="4, 0" Text="{Binding Angle, FallbackValue=000}"/>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="25" Background="{DynamicResource BackgroundBrush}">
+            <StackPanel.Styles>
+                <Style Selector="StackPanel">
+                    <Setter Property="IsVisible" Value="{Binding IsTabbed}"/>    
+                </Style>    
+            </StackPanel.Styles>
+            <Button Command="{Binding New}" ToolTip.Tip="{x:Static lang:Resources.New}" Background="Transparent">
+                <Image Source="/res/Document64.png" Width="16" Height="16" Stretch="Uniform" />
+            </Button>
+            <Button Command="{Binding OpenCommand}" ToolTip.Tip="{x:Static lang:Resources.Open}" Background="Transparent">
+                <Image Source="/res/Open64.png" Width="16" Height="16" Stretch="Uniform" />
+            </Button>
+            <Separator Width="1" Height="17" Background="{DynamicResource LightBrush}"/>
+            <TextBlock Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource ForegroundBrush}" IsEnabled="False" FontSize="19" FontFamily="Courier New" TextAlignment="Center" Width="320" Margin="4, 0" Text="{Binding Coords}"/> <!--00° 00,000'N 00° 00,000'E-->
+            <Separator Width="1" Height="17" Background="{DynamicResource LightBrush}"/>
+            <TextBlock Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource ForegroundBrush}" IsEnabled="False" FontSize="19" FontFamily="Courier New" TextAlignment="Center" Margin="4, 0" Text="{Binding Angle, FallbackValue=000}"/>
+        </StackPanel>
+
+        <ListBox DockPanel.Dock="Top" ItemsSource="{Binding ErrorMessages}" MaxHeight="25"/>
+
+        <StackPanel FlowDirection="LeftToRight" DockPanel.Dock="Bottom" Height="20" Background="{DynamicResource BackgroundBrush}">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding CurrentDateTime, StringFormat=HH:mm}" Margin="7, 0" Foreground="{DynamicResource ForegroundBrush}"/>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding CurrentDateTime, StringFormat=yyyy-MM-dd}" Foreground="{DynamicResource ForegroundBrush}"></TextBlock>
+                <TextBlock Text="{x:Static lang:Resources.Status}" Foreground="{DynamicResource ForegroundBrush}"/>
+            </DockPanel>
+        </StackPanel>
+        
+        <Grid>
+            <mdi:MDIContainer x:DataType="vm:MainWindowViewModel">
+            <mdi:MDIContainer.Styles>
+                <Style Selector="mdi|MDIContainer">
+                    <Setter Property="IsVisible" Value="{Binding IsMDI}"/>
+                </Style>
+            </mdi:MDIContainer.Styles>
+        </mdi:MDIContainer>
+
+        <mdi:MDITabbed x:DataType="vm:MainWindowViewModel">
+            <mdi:MDITabbed.Styles>
+                <Style Selector="mdi|MDITabbed">
+                    <Setter Property="IsVisible" Value="{Binding IsTabbed}"/>
+                </Style>    
+            </mdi:MDITabbed.Styles>    
+        </mdi:MDITabbed>
+        </Grid>
+    </DockPanel>
+</Window>
