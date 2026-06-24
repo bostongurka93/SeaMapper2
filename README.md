@@ -27,3 +27,24 @@ Orginalet:
 *   **.smd:** Ett zip-arkiv som innehåller en XML-fil med kartdata och bilder.
 *   **.smr:** En binär fil som innehåller information om rutter.
 *   **.txt** Som orginal programmet går rutter att spara som .txt-filer med koordinater för varje punkt.
+
+
+## Systemkrav & Utveckling
+
+För att köra eller bygga projektet från källkod behöver du:
+
+* **Framework:** .NET 10.0
+* **UI-Ramverk:** Avalonia UI 12.0
+* **Mönster & Arkitektur:** CommunityToolkit.Mvvm (MVVM) samt Microsofts Dependency Injection (IoC/DI)
+
+### Kompilering
+
+Du kan enkelt kompilera och köra projektet via terminalen. Ställ dig i projektmappen och kör:
+
+```bash
+# Återställ dependencies och bygg projektet
+dotnet build
+
+# Kör applikationen
+dotnet run SeaMapper2
+```
