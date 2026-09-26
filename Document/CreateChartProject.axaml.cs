@@ -91,13 +91,19 @@ public partial class CreateChartProject : Window
             if (filesService is null) throw new NullReferenceException("Missing File Service instance.");
 
             var file = await filesService.OpenFileAsync(Lang.Resources.OpenChartImage, ["*.png", "*.jpg", "*.jpeg", "*.gif", "*.bmp", "*.webp"], Lang.Resources.Image, false);
-            if (file is null) return;
 
-            if (vm.ActiveWindow != null && vm.ActiveWindow.Document != null)
+            if (vm.ActiveWindow != null && vm.ActiveWindow.Document != null && file is not null)
             {
-                Debug.WriteLine(vm.ActiveWindow.Document.Chart.ChangeSource(file.Path.LocalPath));
+                if (vm.ActiveWindow.Document.Chart.ChangeSource(file.Path.LocalPath)) {
+                    Debug.WriteLine("Changed source succesfully");
+                    showSource();
+                }
             }
-            showSource();
+            else
+            {
+                Debug.WriteLine("Changed source unsuccesfully");
+                chartSource.Text = "Couldn't load file, showing SeaMapperDefault";
+            }
         };
 
         changeCoordButton.Click += async (s, e) =>
